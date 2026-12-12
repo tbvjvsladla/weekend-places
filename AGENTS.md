@@ -2,6 +2,8 @@
 
 이 작업공간은 [바이브 코딩의 빈칸](goal/site/index.html)의 Git·GitHub 실습을 진행한다.
 
+지휘 세션에서 이 워커에 실습을 맡길 때는 [워커 실행기](scripts/run-codex.sh)로 호출한다. 읽기 전용 호출은 첫 인자로 `--read-only`를 준다.
+
 ## 실습 진행
 
 1. [PLAN.md](PLAN.md)의 진행 상황과 요청받은 실습 페이지를 읽고, 페이지에 적힌 준비물과 확인 기준을 파악한다. 프롬프트나 단계별 설명을 검색할 때는 `goal/practice/labs.data.js`, GitHub 직접 익히기 확장판의 경우 `goal/course/basics.data.js`를 읽는다.
