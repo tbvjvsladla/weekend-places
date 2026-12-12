@@ -103,9 +103,7 @@
       "desc": "바다 위로 솟은 화산 봉우리",
       "kind": "산",
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=cont_000000000500349",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/Seongsan_ilchulbong_in_2018_-_1.jpg",
-      "imageCredit": "Garam · Commons 출처표시 조건",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Seongsan_ilchulbong_in_2018_-_1.jpg",
+      "image": "images/mountain.svg",
       "indoor": false
     },
     {
