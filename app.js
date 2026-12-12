@@ -4,6 +4,10 @@ const status = document.querySelector('#status');
 const title = document.querySelector('#results-title');
 const count = document.querySelector('#count');
 let data;
+const illustrations = {
+  '궁궐': 'palace', '박물관': 'museum', '공원': 'park', '해변': 'beach',
+  '마을': 'village', '유적': 'heritage', '산': 'mountain'
+};
 
 function showRegion(region) {
   const places = data.places.filter(place => place.region === region);
@@ -17,6 +21,25 @@ function showRegion(region) {
   places.forEach(place => {
     const item = document.createElement('li');
     item.className = 'card';
+    const image = document.createElement('img');
+    image.className = 'card-image';
+    image.alt = place.imageCredit ? `${place.name} 사진` : `${place.kind} 분위기를 담은 일러스트`;
+    const credit = document.createElement('p');
+    credit.className = 'image-credit';
+    if (place.imageCredit && place.imageSource) {
+      const creditLink = document.createElement('a');
+      creditLink.href = place.imageSource;
+      creditLink.textContent = `사진: ${place.imageCredit}`;
+      credit.append(creditLink);
+      image.addEventListener('error', () => {
+        image.alt = `${place.kind} 분위기를 담은 일러스트`;
+        credit.textContent = '직접 그린 일러스트';
+        image.src = `images/${illustrations[place.kind] || 'mountain'}.svg`;
+      }, { once: true });
+    } else {
+      credit.textContent = '직접 그린 일러스트';
+    }
+    image.src = place.image;
     const top = document.createElement('div');
     top.className = 'card-top';
     const kind = document.createElement('span');
@@ -30,7 +53,7 @@ function showRegion(region) {
     source.href = place.source;
     source.textContent = '출처 보기 ↗';
     source.setAttribute('aria-label', `${place.name} 출처 보기`);
-    item.append(top, name, description, source);
+    item.append(image, credit, top, name, description, source);
     cards.append(item);
   });
 }

@@ -203,6 +203,23 @@ a:focus-visible, button:focus-visible {
   font-weight: 800;
   letter-spacing: .04em;
 }
+.card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #dcece0;
+  border-radius: 2px;
+}
+.card .image-credit {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 8px 0 18px;
+}
+.card .image-credit a {
+  font-size: inherit;
+  font-weight: 400;
+}
 .card h4 {
   font-size: 23px;
   letter-spacing: -.06em;
