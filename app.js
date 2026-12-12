@@ -3,20 +3,50 @@ const cards = document.querySelector('#cards');
 const status = document.querySelector('#status');
 const title = document.querySelector('#results-title');
 const count = document.querySelector('#count');
+const indoorFilter = document.querySelector('#indoor-filter');
 let data;
+let currentRegion;
+let indoorOnly = false;
+const illustrations = {
+  '궁궐': 'palace', '박물관': 'museum', '공원': 'park', '해변': 'beach',
+  '마을': 'village', '유적': 'heritage', '산': 'mountain'
+};
 
 function showRegion(region) {
-  const places = data.places.filter(place => place.region === region);
+  currentRegion = region;
+  const places = data.places.filter(place => place.region === region && (!indoorOnly || place.indoor === true));
   controls.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.region === region));
   });
   title.textContent = `${region}의 장소`;
   count.textContent = `${places.length}곳`;
   cards.replaceChildren();
-  status.textContent = places.length ? '' : `${region}에 소개할 장소가 아직 없어요.`;
+  status.textContent = places.length ? '' : indoorOnly
+    ? `${region}에 소개할 실내 장소가 아직 없어요.`
+    : `${region}에 소개할 장소가 아직 없어요.`;
   places.forEach(place => {
     const item = document.createElement('li');
     item.className = 'card';
+    const image = document.createElement('img');
+    image.className = 'card-image';
+    image.alt = place.imageCredit ? `${place.name} 사진` : `${place.kind} 분위기를 담은 일러스트`;
+    const credit = document.createElement('p');
+    credit.className = 'image-credit';
+    const fallbackImage = `images/${illustrations[place.kind] || 'mountain'}.svg`;
+    if (place.imageCredit && place.imageSource) {
+      const creditLink = document.createElement('a');
+      creditLink.href = place.imageSource;
+      creditLink.textContent = `사진: ${place.imageCredit}`;
+      credit.append(creditLink);
+    } else {
+      credit.textContent = '직접 그린 일러스트';
+    }
+    image.addEventListener('error', () => {
+      image.alt = `${place.kind} 분위기를 담은 일러스트`;
+      credit.textContent = '직접 그린 일러스트';
+      if (place.image !== fallbackImage) image.src = fallbackImage;
+    }, { once: true });
+    image.src = place.image;
     const top = document.createElement('div');
     top.className = 'card-top';
     const kind = document.createElement('span');
@@ -30,10 +60,16 @@ function showRegion(region) {
     source.href = place.source;
     source.textContent = '출처 보기 ↗';
     source.setAttribute('aria-label', `${place.name} 출처 보기`);
-    item.append(top, name, description, source);
+    item.append(image, credit, top, name, description, source);
     cards.append(item);
   });
 }
+
+indoorFilter.addEventListener('click', () => {
+  indoorOnly = !indoorOnly;
+  indoorFilter.setAttribute('aria-pressed', String(indoorOnly));
+  if (data && currentRegion) showRegion(currentRegion);
+});
 
 async function loadPlaces() {
   try {

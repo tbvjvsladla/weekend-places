@@ -142,9 +142,9 @@ a:focus-visible, button:focus-visible {
   display: flex;
   gap: 9px;
   flex-wrap: wrap;
-  margin: 36px 0 54px;
+  margin: 36px 0 20px;
 }
-.regions button {
+.regions button, .filter-button {
   border: 1px solid #c8d8ce;
   border-radius: 999px;
   background: transparent;
@@ -153,13 +153,16 @@ a:focus-visible, button:focus-visible {
   cursor: pointer;
   font-weight: 700;
 }
-.regions button:hover {
+.regions button:hover, .filter-button:hover {
   border-color: var(--teal);
 }
-.regions button[aria-pressed="true"] {
+.regions button[aria-pressed="true"], .filter-button[aria-pressed="true"] {
   background: var(--teal);
   border-color: var(--teal);
   color: white;
+}
+.filter-button {
+  margin-bottom: 34px;
 }
 .results-heading {
   display: flex;
@@ -202,6 +205,23 @@ a:focus-visible, button:focus-visible {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .04em;
+}
+.card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #dcece0;
+  border-radius: 2px;
+}
+.card .image-credit {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 8px 0 18px;
+}
+.card .image-credit a {
+  font-size: inherit;
+  font-weight: 400;
 }
 .card h4 {
   font-size: 23px;
@@ -263,7 +283,7 @@ a:focus-visible, button:focus-visible {
     display: block;
   }
   .regions {
-    margin: 28px 0 40px;
+    margin: 28px 0 20px;
   }
   .regions button {
     padding: 10px 19px;
