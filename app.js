@@ -26,19 +26,20 @@ function showRegion(region) {
     image.alt = place.imageCredit ? `${place.name} 사진` : `${place.kind} 분위기를 담은 일러스트`;
     const credit = document.createElement('p');
     credit.className = 'image-credit';
+    const fallbackImage = `images/${illustrations[place.kind] || 'mountain'}.svg`;
     if (place.imageCredit && place.imageSource) {
       const creditLink = document.createElement('a');
       creditLink.href = place.imageSource;
       creditLink.textContent = `사진: ${place.imageCredit}`;
       credit.append(creditLink);
-      image.addEventListener('error', () => {
-        image.alt = `${place.kind} 분위기를 담은 일러스트`;
-        credit.textContent = '직접 그린 일러스트';
-        image.src = `images/${illustrations[place.kind] || 'mountain'}.svg`;
-      }, { once: true });
     } else {
       credit.textContent = '직접 그린 일러스트';
     }
+    image.addEventListener('error', () => {
+      image.alt = `${place.kind} 분위기를 담은 일러스트`;
+      credit.textContent = '직접 그린 일러스트';
+      if (place.image !== fallbackImage) image.src = fallbackImage;
+    }, { once: true });
     image.src = place.image;
     const top = document.createElement('div');
     top.className = 'card-top';
