@@ -1,5 +1,5 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주"],
+  "regions": ["서울", "부산", "강릉", "인천", "제주"],
   "places": [
     {"region":"서울","name":"경복궁","desc":"조선의 으뜸 궁궐","kind":"궁궐","source":"https://royal.khs.go.kr/ROYAL/contents/R101010000.do"},
     {"region":"서울","name":"국립중앙박물관","desc":"한국 문화유산을 만나는 박물관","kind":"박물관","source":"https://mvcm.museum.go.kr/MUSEUM/contents/M0801000000.do"},
@@ -9,6 +9,7 @@
     {"region":"부산","name":"광안리해수욕장","desc":"광안대교 야경을 만나는 바다","kind":"해변","source":"https://access.visitkorea.or.kr/ms/detail.do?cotId=ccff055a-7a5e-470e-9717-ce85044c0b42"},
     {"region":"강릉","name":"경포해변","desc":"해안 풍경을 따라 걷는 해변","kind":"해변","source":"https://coast.mof.go.kr/coastScene/coastWayView.do?dt2=330&road_no=37"},
     {"region":"강릉","name":"오죽헌","desc":"율곡 이이와 관련된 강릉의 고택","kind":"유적","source":"https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=04d56d2d-698c-4695-8978-1d27f99e3a56"},
-    {"region":"강릉","name":"안목해변","desc":"강릉 바다를 따라 걷는 해변","kind":"해변","source":"https://coast.mof.go.kr/coastScene/coastWayView.do?dt2=330&road_no=37"}
+    {"region":"강릉","name":"안목해변","desc":"강릉 바다를 따라 걷는 해변","kind":"해변","source":"https://coast.mof.go.kr/coastScene/coastWayView.do?dt2=330&road_no=37"},
+    {"region":"인천","name":"송도센트럴파크","desc":"수로와 산책길이 있는 도심 공원","kind":"공원","source":"https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121615281620822"}
   ]
 }
