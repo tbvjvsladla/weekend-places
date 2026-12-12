@@ -1,0 +1,7 @@
+/goal/
+/.codex/config.toml
+/.codex/hooks.json
+*.local.json
+*.local.toml
+.DS_Store
+*:Zone.Identifier
