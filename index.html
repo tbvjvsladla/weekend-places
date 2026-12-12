@@ -14,8 +14,17 @@
       <a class="brand" href="./" aria-label="주말 어디갈까 홈">
         <span class="brand-mark" aria-hidden="true">✳</span> 홈
       </a>
+      <button class="about-button" id="open-about" type="button" aria-haspopup="dialog" aria-controls="about-dialog">어떻게 만들었는지?</button>
     </div>
   </header>
+  <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title" aria-describedby="about-description">
+    <h2 id="about-title">어떻게 만들었는지?</h2>
+    <p id="about-description">이 앱은 주말에 갈 만한 장소를 찾아보는 앱입니다. Kami-ko 작업 보고서에는 앱을 만든 과정과 토큰 집계에 관한 내용을 담았습니다.</p>
+    <div class="about-actions">
+      <a href="report/index.html">작업 보고서 열기</a>
+      <button id="close-about" type="button" autofocus>닫기</button>
+    </div>
+  </dialog>
   <main>
     <section class="hero">
       <div class="wrap hero-inner">
