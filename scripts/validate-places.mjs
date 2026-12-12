@@ -26,7 +26,10 @@ async function checkImage(value) {
       const file = await realpath(path.join(root, value));
       if (base !== path.join(root, 'images') || !inside(base, file)) return 'image 경로는 images/ 밖으로 벗어날 수 없습니다';
       const bytes = await readFile(file);
-      return imageSignature(bytes) ? null : 'image 파일의 이미지 서명이 올바르지 않습니다';
+      const validImage = path.extname(file).toLowerCase() === '.svg'
+        ? /^<svg\b[^>]*\bxmlns=["']http:\/\/www\.w3\.org\/2000\/svg["'][\s\S]*<\/svg>$/.test(bytes.toString('utf8').trim())
+        : imageSignature(bytes);
+      return validImage ? null : 'image 파일 형식이 올바르지 않습니다';
     } catch {
       return 'image 파일을 읽을 수 없습니다';
     }
