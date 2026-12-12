@@ -13,6 +13,7 @@
       "desc": "조선의 으뜸 궁궐",
       "kind": "궁궐",
       "source": "https://royal.khs.go.kr/ROYAL/contents/R101010000.do",
+      "image": "images/palace.svg",
       "indoor": false
     },
     {
@@ -21,6 +22,7 @@
       "desc": "한국 문화유산을 만나는 박물관",
       "kind": "박물관",
       "source": "https://mvcm.museum.go.kr/MUSEUM/contents/M0801000000.do",
+      "image": "images/museum.svg",
       "indoor": true
     },
     {
@@ -29,6 +31,7 @@
       "desc": "산책로와 정원이 있는 도심 숲",
       "kind": "공원",
       "source": "https://parks.seoul.go.kr/park/detailView.do?pIdx=5",
+      "image": "images/park.svg",
       "indoor": false
     },
     {
@@ -37,6 +40,7 @@
       "desc": "부산을 대표하는 넓은 백사장",
       "kind": "해변",
       "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=65cb9bcc-a7f9-4dac-ab2a-7ead31f54a0c",
+      "image": "images/beach.svg",
       "indoor": false
     },
     {
@@ -45,6 +49,7 @@
       "desc": "계단식 집과 골목이 이어진 마을",
       "kind": "마을",
       "source": "https://council.saha.go.kr/tour/contents.do?mId=0101010000",
+      "image": "images/village.svg",
       "indoor": false
     },
     {
@@ -53,6 +58,7 @@
       "desc": "광안대교 야경을 만나는 바다",
       "kind": "해변",
       "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=ccff055a-7a5e-470e-9717-ce85044c0b42",
+      "image": "images/beach.svg",
       "indoor": false
     },
     {
@@ -61,6 +67,7 @@
       "desc": "해안 풍경을 따라 걷는 해변",
       "kind": "해변",
       "source": "https://coast.mof.go.kr/coastScene/coastWayView.do?dt2=330&road_no=37",
+      "image": "images/beach.svg",
       "indoor": false
     },
     {
@@ -69,6 +76,7 @@
       "desc": "율곡 이이와 관련된 강릉의 고택",
       "kind": "유적",
       "source": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=04d56d2d-698c-4695-8978-1d27f99e3a56",
+      "image": "images/heritage.svg",
       "indoor": false
     },
     {
@@ -77,6 +85,7 @@
       "desc": "강릉 바다를 따라 걷는 해변",
       "kind": "해변",
       "source": "https://coast.mof.go.kr/coastScene/coastWayView.do?dt2=330&road_no=37",
+      "image": "images/beach.svg",
       "indoor": false
     },
     {
@@ -85,6 +94,7 @@
       "desc": "수로와 산책길이 있는 도심 공원",
       "kind": "공원",
       "source": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121615281620822",
+      "image": "images/park.svg",
       "indoor": false
     },
     {
@@ -93,6 +103,9 @@
       "desc": "바다 위로 솟은 화산 봉우리",
       "kind": "산",
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=cont_000000000500349",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/Seongsan_ilchulbong_in_2018_-_1.jpg",
+      "imageCredit": "Garam · Commons 출처표시 조건",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Seongsan_ilchulbong_in_2018_-_1.jpg",
       "indoor": false
     },
     {
@@ -101,6 +114,7 @@
       "desc": "맑은 바다와 모래가 펼쳐진 해변",
       "kind": "해변",
       "source": "https://visitjeju.net/kr/detail/view?contentsid=CONT_000000000500697&menuId=DOM_000001719000000000",
+      "image": "images/beach.svg",
       "indoor": false
     }
   ]
