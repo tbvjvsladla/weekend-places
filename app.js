@@ -1,0 +1,58 @@
+const controls = document.querySelector('#region-controls');
+const cards = document.querySelector('#cards');
+const status = document.querySelector('#status');
+const title = document.querySelector('#results-title');
+const count = document.querySelector('#count');
+let data;
+
+function showRegion(region) {
+  const places = data.places.filter(place => place.region === region);
+  controls.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.region === region));
+  });
+  title.textContent = `${region}의 장소`;
+  count.textContent = `${places.length}곳`;
+  cards.replaceChildren();
+  status.textContent = places.length ? '' : `${region}에 소개할 장소가 아직 없어요.`;
+  places.forEach(place => {
+    const item = document.createElement('li');
+    item.className = 'card';
+    const top = document.createElement('div');
+    top.className = 'card-top';
+    const kind = document.createElement('span');
+    kind.textContent = place.kind;
+    top.append(kind);
+    const name = document.createElement('h4');
+    name.textContent = place.name;
+    const description = document.createElement('p');
+    description.textContent = place.desc;
+    const source = document.createElement('a');
+    source.href = place.source;
+    source.textContent = '출처 보기 ↗';
+    source.setAttribute('aria-label', `${place.name} 출처 보기`);
+    item.append(top, name, description, source);
+    cards.append(item);
+  });
+}
+
+async function loadPlaces() {
+  try {
+    const response = await fetch('data/places.json');
+    if (!response.ok) throw new Error('데이터를 불러오지 못했습니다.');
+    data = await response.json();
+    if (!Array.isArray(data.regions) || !Array.isArray(data.places)) throw new Error('데이터 형식이 올바르지 않습니다.');
+    data.regions.forEach(region => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.region = region;
+      button.textContent = region;
+      button.addEventListener('click', () => showRegion(region));
+      controls.append(button);
+    });
+    showRegion(data.regions.includes('서울') ? '서울' : data.regions[0]);
+  } catch (error) {
+    title.textContent = '장소 목록';
+    status.textContent = '장소를 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
+  }
+}
+loadPlaces();

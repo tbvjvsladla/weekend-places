@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124c4b">
+  <title>주말 어디갈까</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="주말 어디갈까 홈">
+        <span class="brand-mark" aria-hidden="true">✳</span> 홈
+      </a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <h1>주말 어디갈까</h1>
+          <p class="intro">가까운 곳에서 발견하는 기분 좋은 여행.</p>
+          <a class="hero-link" href="#places">장소 둘러보기 <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-sun"></span>
+          <span class="art-line line-one"></span>
+          <span class="art-line line-two"></span>
+        </div>
+      </div>
+    </section>
+    <section class="places-section wrap" id="places" aria-labelledby="places-title">
+      <div class="section-heading">
+        <h2 id="places-title">마음 가는 지역을 골라요</h2>
+      </div>
+      <div id="region-controls" class="regions" role="group" aria-label="지역 선택"></div>
+      <div class="results-heading">
+        <h3 id="results-title">서울의 장소</h3>
+        <span id="count"></span>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">장소를 불러오고 있어요.</p>
+      <ul id="cards" class="cards" aria-labelledby="results-title"></ul>
+    </section>
+  </main>
+</body>
+</html>
