@@ -3,17 +3,23 @@ const cards = document.querySelector('#cards');
 const status = document.querySelector('#status');
 const title = document.querySelector('#results-title');
 const count = document.querySelector('#count');
+const indoorFilter = document.querySelector('#indoor-filter');
 let data;
+let currentRegion;
+let indoorOnly = false;
 
 function showRegion(region) {
-  const places = data.places.filter(place => place.region === region);
+  currentRegion = region;
+  const places = data.places.filter(place => place.region === region && (!indoorOnly || place.indoor === true));
   controls.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.region === region));
   });
   title.textContent = `${region}의 장소`;
   count.textContent = `${places.length}곳`;
   cards.replaceChildren();
-  status.textContent = places.length ? '' : `${region}에 소개할 장소가 아직 없어요.`;
+  status.textContent = places.length ? '' : indoorOnly
+    ? `${region}에 소개할 실내 장소가 아직 없어요.`
+    : `${region}에 소개할 장소가 아직 없어요.`;
   places.forEach(place => {
     const item = document.createElement('li');
     item.className = 'card';
@@ -34,6 +40,12 @@ function showRegion(region) {
     cards.append(item);
   });
 }
+
+indoorFilter.addEventListener('click', () => {
+  indoorOnly = !indoorOnly;
+  indoorFilter.setAttribute('aria-pressed', String(indoorOnly));
+  if (data && currentRegion) showRegion(currentRegion);
+});
 
 async function loadPlaces() {
   try {
